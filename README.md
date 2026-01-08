@@ -1,4 +1,4 @@
-# Java, Spring Boot Mini Projet - Système de Gestion de Bibliothèque
+# Bibliotheque-Numerique - Système de Gestion de Bibliothèque
 
 ## Lien du projet GitHub
 [Repository GitHub](https://github.com/1-thegreenprogrammer/Syst-me-de-Gestion-de-Biblioth-que)
