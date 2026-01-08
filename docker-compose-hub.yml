@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-library
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: library_db
+      MYSQL_USER: libraryuser
+      MYSQL_PASSWORD: librarypass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - library-network
+
+  app:
+    # Replace YOUR_DOCKERHUB_USERNAME with your actual Docker Hub username
+    image: YOUR_DOCKERHUB_USERNAME/library-management-system:latest
+    container_name: library-management-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/library_db
+      SPRING_DATASOURCE_USERNAME: libraryuser
+      SPRING_DATASOURCE_PASSWORD: librarypass
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    depends_on:
+      - mysql
+    networks:
+      - library-network
+
+volumes:
+  mysql_data:
+
+networks:
+  library-network:
+    driver: bridge

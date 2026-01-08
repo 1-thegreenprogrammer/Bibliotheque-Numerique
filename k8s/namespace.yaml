@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: library-management
+  labels:
+    name: library-management
+    app: library-management-system
